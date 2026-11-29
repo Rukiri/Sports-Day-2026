@@ -1,54 +1,50 @@
-# Ugandans in Italy — Community Website
+# Ugandans in Italy – website
 
-A static site (no backend, no server required) for the Ugandan community in Italy:
-intro, a self-updating events calendar, a business directory, and community leadership.
+The official website of **Ugandans in Italy**: a connected, visible and thriving Ugandan community in Italy.
+
+It is a plain static website (HTML, CSS and a little JavaScript). There is nothing to install or build, so it runs on GitHub Pages as it is.
 
 ## Files
-- `index.html` — page structure
-- `styles.css` — all visual design
-- `script.js` — **the only file you usually need to edit**
-- `assets/` — put leadership and business photos here
 
-## How to update the events calendar
-Open `script.js`, find the `EVENTS` array near the top, and copy/edit a block:
+| File | What it is |
+|---|---|
+| `index.html` | Home page in English |
+| `it.html` | Home page in Italian (the EN / IT switch moves between the two) |
+| `president.html` | Message from the President |
+| `guide.html` | Newcomer's guide: first things to do when you arrive in Italy |
+| `styles.css` | Shared styles and the phone/tablet layout rules |
+| `script.js` | "See more" buttons, gallery albums, business search and the contact form |
+| `images/` | All photos and logos used on the site |
 
-```js
-{
-  date: "2026-09-06",        // YYYY-MM-DD — controls sorting and upcoming/past
-  time: "10:00 AM",
-  title: "Back-to-School Orientation for New Students",
-  city: "Milan",
-  tag: "Students",            // short label shown as a pill
-  link: ""                    // optional URL, leave "" if none
-}
-```
-Save the file and refresh the page — events automatically sort by date and
-split into "Upcoming" / "Past" tabs. No rebuild step needed.
+## Put the site online with GitHub Pages
 
-## How to add a business
-Edit the `BUSINESSES` array in `script.js` the same way — name, category,
-one-line description, city, and a contact link.
+1. Upload every file above, including the whole `images` folder, to the main branch of this repository. `index.html` must sit at the top level of the repository, not inside a folder.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose the **main** branch and the **/ (root)** folder, then **Save**.
+4. After a minute or two, the page shows the site's address, for example `https://<your-username>.github.io/<repository-name>/`.
 
-## How to add leadership photos
-Edit the `LEADERS` array in `script.js`. For each leader:
-1. Drop the photo file into `assets/` (e.g. `assets/chairman.jpg`)
-2. Set `photo: "assets/chairman.jpg"` and fill in `name` and `bio`
+### Using the ugandansinitaly.com domain
 
-Until a photo is added, the card shows the person's initials as a placeholder,
-so the page never looks broken while you're waiting on photos.
+1. In **Settings → Pages → Custom domain**, enter `ugandansinitaly.com` and save. GitHub adds a `CNAME` file to the repository.
+2. At the company where the domain is registered, add the DNS records GitHub lists in its documentation ("Managing a custom domain for your GitHub Pages site"): four `A` records for the bare domain and a `CNAME` record for `www` pointing to `<your-username>.github.io`.
+3. Once the domain works, tick **Enforce HTTPS** in the same settings page.
 
-## How to publish it
-**GitHub Pages (free, recommended):**
-1. Create a new GitHub repo and push these files to it.
-2. Repo Settings → Pages → set source to the `main` branch, root folder.
-3. Your site will be live at `https://<username>.github.io/<repo-name>/`.
+## How the forms work
 
-**Any other static host** (Netlify, Vercel, a shared hosting cPanel, etc.)
-also works — just upload the four files/folders as-is.
+- **Newsletter:** the button opens the Google Form.
+- **Contact form:** "Send message" opens the visitor's own email app with a message to ugandansinitaly@gmail.com already filled in. Nothing is stored on the website.
+- **WhatsApp community and membership requests:** these open an email to ugandansinitaly@gmail.com.
 
-## Notes
-- Community stats under the hero (member count, cities, founding year) live
-  in the `COMMUNITY_STATS` array in `script.js` — update those numbers as
-  the community grows.
-- The site is fully responsive and works on phones, and the mobile menu
-  collapses into a hamburger under ~880px width.
+## Making changes
+
+- **Text:** edit `index.html` for English and `it.html` for Italian. Remember to change both so the two languages stay the same.
+- **Photos:** put the new image in `images/` and change the matching `src="images/..."` in the HTML. Keep photos under about 1,400 px wide so the site loads quickly on phones.
+- **Events, leaders and businesses:** each one is a block of HTML in `index.html` and `it.html`; copy an existing block and change the text.
+
+Commit the changes, and GitHub Pages republishes the site automatically within a few minutes.
+
+## Before launch
+
+- Replace the placeholder text in the About section: "[Our story: how and why the initiative started.]"
+- Ask a native Italian speaker to read `it.html`.
+- Add a privacy policy and cookie policy page (the footer mentions them; this is needed under GDPR because the site links to forms that collect personal data).
