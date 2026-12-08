@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=mx53o41c">
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; font-size: 16px; line-height: 1.55">
 
-<div style="display: flex; height: 8px">
+<div class="top-stripe" style="display: flex; height: 8px">
 <div style="flex: 1; background: #111111"></div>
 <div style="flex: 1; background: #FCDC04"></div>
 <div style="flex: 1; background: #D90000"></div>
@@ -23,15 +23,16 @@
 <div style="flex: 1; background: #CE2B37"></div>
 </div>
 
-<header style="border-bottom: 1px solid #E6E3DC">
+<header class="site-header" style="border-bottom: 1px solid #E6E3DC">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px clamp(18px, 5vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111111">
-<img src="images/logo.jpg" alt="Ugandans in Italy logo" style="width: 56px; height: 56px; border-radius: 50%; display: block; flex-shrink: 0">
+<a href="#top" class="brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #111111">
+<img src="images/logo.jpg" alt="Ugandans in Italy logo" class="brand-logo" style="width: 56px; height: 56px; border-radius: 50%; display: block; flex-shrink: 0">
 <div style="display: flex; flex-direction: column; line-height: 1.1">
-<span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">Ugandans in Italy</span>
-<span style="font-size: 13px; color: #555149">Webale kujja · Welcome · Benvenuti</span>
+<span class="brand-name" style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">Ugandans in Italy</span>
+<span class="brand-tag" style="font-size: 13px; color: #555149">Webale kujja · Welcome · Benvenuti</span>
 </div>
 </a>
+<input type="checkbox" id="menu-toggle" class="menu-check" aria-label="Menu">
 <nav aria-label="Main" class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: 15px; font-weight: 500">
 <a href="#about" style="color: #111111; text-decoration: none">About Us</a>
 <a href="#events" style="color: #111111; text-decoration: none">Events</a>
@@ -43,12 +44,22 @@
 <a href="#leadership" style="color: #111111; text-decoration: none">Leadership</a>
 <a href="#contact" style="color: #111111; text-decoration: none">Contact</a>
 </nav>
-<div style="display: flex; align-items: center; gap: 12px">
-<div style="display: flex; border: 1px solid #111111; border-radius: 999px; overflow: hidden; font-size: 13px; font-weight: 600">
+<label for="menu-toggle" class="m-overlay" aria-hidden="true"></label>
+<nav class="m-drawer" aria-label="Mobile menu">
+<div class="m-head"><img src="images/logo.jpg" alt="Ugandans in Italy" style="width: 64px; height: 64px; border-radius: 50%; display: block"><label for="menu-toggle" class="m-close" aria-label="Close menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></label></div>
+<a class="m-top" href="#top">Home</a>
+<details class="m-group"><summary>About us<svg class="m-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><div class="m-sub"><a href="#about">Who we are</a><a href="#leadership">Leadership</a><a href="#membership">Membership</a></div></details>
+<details class="m-group"><summary>Events<svg class="m-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><div class="m-sub"><a href="#events">Events calendar</a><a href="#gallery">Gallery</a></div></details>
+<details class="m-group"><summary>Community<svg class="m-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><div class="m-sub"><a href="#newcomers">Newcomer's guide</a><a href="#businesses">Ugandan businesses</a><a href="#sponsors">Partners</a></div></details>
+<a class="m-top" href="#contact">Contact us<svg class="m-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</nav>
+<div class="head-ctrl" style="display: flex; align-items: center; gap: 12px">
+<div class="lang-switch" style="display: flex; border: 1px solid #111111; border-radius: 999px; overflow: hidden; font-size: 13px; font-weight: 600">
 <span aria-current="true" style="background: #111111; color: #FFFFFF; padding: 0 14px; min-height: 36px; display: flex; align-items: center">EN</span>
 <a href="it.html" lang="it" aria-label="Italiano" style="background: #FFFFFF; color: #111111; padding: 0 14px; min-height: 36px; display: flex; align-items: center; text-decoration: none">IT</a>
 </div>
-<a href="#membership" style="background: #D90000; color: #FFFFFF; text-decoration: none; padding: 0 20px; min-height: 44px; display: flex; align-items: center; border-radius: 999px; font-weight: 600; font-size: 15px">Join us</a>
+<a href="#membership" class="head-join" style="background: #D90000; color: #FFFFFF; text-decoration: none; padding: 0 20px; min-height: 44px; display: flex; align-items: center; border-radius: 999px; font-weight: 600; font-size: 15px">Join us</a>
+<label for="menu-toggle" class="menu-btn" aria-hidden="true"><svg class="ic-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
 </div>
 </div>
 </header>
@@ -58,15 +69,15 @@
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px">
 <span style="align-self: flex-start; border: 1.5px solid #FCDC04; color: #FCDC04; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase">One home for our community</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: clamp(38px, 7vw, 64px); line-height: 1.02; letter-spacing: -0.02em">A connected, visible and thriving Ugandan community in Italy.</h1>
-<p style="margin: 0; font-size: 19px; color: #D9D6CF; max-width: 560px">We bring Ugandans in Italy together through information, culture, networking and business opportunities, from Rome to Milan and every city in between.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<p class="hero-sub" style="margin: 0; font-size: 19px; color: #D9D6CF; max-width: 560px">We bring Ugandans in Italy together through information, culture, networking and business opportunities, from Rome to Milan and every city in between.</p>
+<div class="hero-ctas" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 <a href="#membership" style="background: #FCDC04; color: #111111; text-decoration: none; padding: 0 26px; min-height: 52px; display: flex; align-items: center; border-radius: 999px; font-weight: 600">Become a member</a>
 <a href="#events" style="border: 1.5px solid #FFFFFF; color: #FFFFFF; text-decoration: none; padding: 0 26px; min-height: 52px; display: flex; align-items: center; border-radius: 999px; font-weight: 600">See upcoming events</a>
 </div>
 </div>
-<div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<img src="images/hero-celebration.jpg" alt="Community members cutting a cake in Uganda's colours at the Ugandans in Italy annual celebration" style="grid-row: span 2; width: 100%; height: 100%; min-height: clamp(260px, 60vw, 420px); border-radius: 20px; object-fit: cover; object-position: 45% 50%; display: block">
-<a href="#events" aria-label="Next event: Online session on Italian citizenship, Sunday 3 January 2027 at 14:00 on Zoom. See the events calendar" style="min-height: 200px; border-radius: 20px; background: #006B3C; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; box-sizing: border-box">
+<div class="hero-media" style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<img class="hero-cake" src="images/hero-celebration.jpg" alt="Community members cutting a cake in Uganda's colours at the Ugandans in Italy annual celebration" style="grid-row: span 2; width: 100%; height: 100%; min-height: clamp(260px, 60vw, 420px); border-radius: 20px; object-fit: cover; object-position: 45% 50%; display: block">
+<a class="hero-next" href="#events" aria-label="Next event: Online session on Italian citizenship, Sunday 3 January 2027 at 14:00 on Zoom. See the events calendar" style="min-height: 200px; border-radius: 20px; background: #006B3C; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; box-sizing: border-box">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #D7F0E2">Next event</span>
 <span style="background: #FFFFFF; color: #006B3C; border-radius: 10px; padding: 4px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1">
@@ -80,7 +91,7 @@
 </div>
 <span style="margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">See the calendar<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
 </a>
-<img src="images/hero-football.jpg" alt="Members of the community football team posing together in a park" style="width: 100%; height: 200px; border-radius: 20px; object-fit: cover; object-position: 50% 45%; display: block">
+<img class="hero-foot" src="images/hero-football.jpg" alt="Members of the community football team posing together in a park" style="width: 100%; height: 200px; border-radius: 20px; object-fit: cover; object-position: 50% 45%; display: block">
 </div>
 </div>
 </section>
@@ -124,7 +135,7 @@
 </div>
 <p style="margin: 0; max-width: 360px; color: #4A463F; font-size: 15px">Wherever you land in Italy, you're never far from home. Find your people, wherever you are.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div class="city-tags" style="display: flex; flex-wrap: wrap; gap: 10px">
 
 <span style="display: flex; align-items: center; gap: 6px; border: 1px solid #E6E3DC; border-radius: 999px; padding: 8px 16px 8px 12px; font-weight: 500; font-size: 15px; color: #111111">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="#C99A00" stroke="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg>
@@ -231,9 +242,10 @@ Palermo</span>
 </div>
 <div style="display: contents">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 24px; align-self: end">2027 Events Calendar</h3>
+<input type="checkbox" id="ev-all" class="ev-check">
 <ol style="display: contents">
 
-<li style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
+<li class="" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
 <div style="width: 54px; flex-shrink: 0; border-radius: 10px; background: #F6F4EF; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #B00D24">JAN</span>
 <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">30</span>
@@ -247,7 +259,7 @@ Palermo</span>
 </div>
 </li>
 
-<li style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
+<li class="" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
 <div style="width: 54px; flex-shrink: 0; border-radius: 10px; background: #F6F4EF; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #B00D24">APR</span>
 <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">3</span>
@@ -261,7 +273,7 @@ Palermo</span>
 </div>
 </li>
 
-<li style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
+<li class="ev-extra" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
 <div style="width: 54px; flex-shrink: 0; border-radius: 10px; background: #F6F4EF; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #B00D24">JUN</span>
 <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">5</span>
@@ -275,7 +287,7 @@ Palermo</span>
 </div>
 </li>
 
-<li style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
+<li class="ev-extra" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
 <div style="width: 54px; flex-shrink: 0; border-radius: 10px; background: #F6F4EF; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #B00D24">SUMMER</span>
 <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">☀</span>
@@ -289,7 +301,7 @@ Palermo</span>
 </div>
 </li>
 
-<li style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
+<li class="ev-extra" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
 <div style="width: 54px; flex-shrink: 0; border-radius: 10px; background: #F6F4EF; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #B00D24">OCT</span>
 <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">2</span>
@@ -303,7 +315,7 @@ Palermo</span>
 </div>
 </li>
 
-<li style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
+<li class="ev-extra" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #E6E3DC; border-radius: 14px; padding: 12px 14px; list-style: none">
 <div style="width: 54px; flex-shrink: 0; border-radius: 10px; background: #F6F4EF; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #B00D24">TBA</span>
 <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 20px">…</span>
@@ -316,6 +328,7 @@ Palermo</span>
 </li>
 
 </ol>
+<label for="ev-all" class="ev-toggle" style="min-height: 44px; align-items: center; color: #1D4ED8; font-weight: 600; font-size: 15px; cursor: pointer"><span class="ev-all">Show all 2027 events</span><span class="ev-less">Show fewer events</span></label>
 <p style="grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; color: #4A463F"><strong>Please note:</strong> exact event dates, venues and further details will be communicated by the Executive Committee.</p>
 </div>
 </div>
@@ -418,10 +431,10 @@ Palermo</span>
 <section id="membership" style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(18px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
 <span style="color: #B00D24; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em">Membership</span>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 7vw, 42px); line-height: 1.05">Become a member</h2>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 7vw, 42px); line-height: 1.05">You are a member</h2>
 <p style="margin: 0; color: #4A463F; font-size: 17px">Membership of Ugandans in Italy is open to people living in Italy who are Ugandan, friends of Ugandans, or engaged with Uganda through humanitarian or business work, and who wish to connect, engage and contribute to the Ugandan community.</p>
 </div>
-<ul style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<ul class="mem-checks" style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
 <li style="display: flex; align-items: center; gap: 14px; border: 1px solid #E6E3DC; border-radius: 16px; padding: 18px 20px; font-size: 17px; font-weight: 500"><span style="width: 32px; height: 32px; border-radius: 50%; background: #006B3C; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>You are Ugandan, a friend of Ugandans, or engaged with Uganda through humanitarian or business work</span></li>
 <li style="display: flex; align-items: center; gap: 14px; border: 1px solid #E6E3DC; border-radius: 16px; padding: 18px 20px; font-size: 17px; font-weight: 500"><span style="width: 32px; height: 32px; border-radius: 50%; background: #006B3C; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>You currently live in Italy</li>
 <li style="display: flex; align-items: center; gap: 14px; border: 1px solid #E6E3DC; border-radius: 16px; padding: 18px 20px; font-size: 17px; font-weight: 500"><span style="width: 32px; height: 32px; border-radius: 50%; background: #006B3C; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>You want to connect, engage and contribute</li>
@@ -436,16 +449,20 @@ Palermo</span>
 <p style="margin: 0; color: #4A463F; font-size: 17px">A practical guide for newcomers: the administrative steps that make your stay legal, organised and comfortable, with links to the official websites.</p>
 <a href="guide.html" style="align-self: flex-start; background: #111111; color: #FFFFFF; text-decoration: none; padding: 0 26px; min-height: 52px; display: flex; align-items: center; border-radius: 999px; font-weight: 600">Read the newcomer's guide</a>
 </div>
-<ol style="flex: 1 1 460px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px">
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">1</span>Residence permit</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">2</span>Codice Fiscale</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">3</span>Accommodation and residence</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">4</span>Public healthcare</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">5</span>Bank account and SIM card</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">6</span>Public transport</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">7</span>Digital identity (SPID)</li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">8</span>Emergency numbers</li>
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 10px">
+<input type="checkbox" id="nc-all" class="nc-check">
+<ol class="nc-list" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px">
+<li class="nc-item" style="display: flex"><a href="guide.html#step1" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">1</span>Residence permit<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item" style="display: flex"><a href="guide.html#step2" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">2</span>Codice Fiscale<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item" style="display: flex"><a href="guide.html#step3" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">3</span>Accommodation and residence<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item nc-extra" style="display: flex"><a href="guide.html#step4" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">4</span>Public healthcare<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item nc-extra" style="display: flex"><a href="guide.html#step5" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">5</span>Bank account and SIM card<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item nc-extra" style="display: flex"><a href="guide.html#step6" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">6</span>Public transport<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item nc-extra" style="display: flex"><a href="guide.html#step7" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">7</span>Digital identity (SPID)<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<li class="nc-item nc-extra" style="display: flex"><a href="guide.html#step8" style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 500; flex: 1; color: #111111; text-decoration: none; min-height: 52px; box-sizing: border-box"><span style="width: 30px; height: 30px; border-radius: 50%; background: #FCDC04; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">8</span>Emergency numbers<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B665D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></a></li>
 </ol>
+<label for="nc-all" class="nc-toggle" style="align-self: flex-start; min-height: 44px; align-items: center; gap: 6px; color: #1D4ED8; font-weight: 600; font-size: 15px; cursor: pointer"><span class="nc-all">Show all 8 steps</span><span class="nc-less">Show fewer steps</span></label>
+</div>
 </div>
 </section>
 
@@ -461,7 +478,7 @@ Palermo</span>
 </div>
 <div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px">
 <label for="biz-cat" style="font-size: 13px; font-weight: 600">Category</label>
-<select id="biz-cat" style="min-height: 46px; border: 1px solid #CFCAC0; border-radius: 12px; padding: 0 12px; font: inherit; background: #FFFFFF"><option>All categories</option><option>Food and catering</option><option>African groceries</option><option>Beauty and hair</option><option>Fashion and tailoring</option><option>Travel and tourism</option><option>Professional services</option></select>
+<select id="biz-cat" style="min-height: 46px; border: 1px solid #CFCAC0; border-radius: 12px; padding: 0 12px; font: inherit; background: #FFFFFF"><option>All categories</option><option>Education and study</option><option>Food and catering</option><option>African groceries</option><option>Beauty and hair</option><option>Fashion and tailoring</option><option>Travel and tourism</option><option>Professional services</option></select>
 </div>
 <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px">
 <label for="biz-city" style="font-size: 13px; font-weight: 600">City</label>
@@ -469,29 +486,7 @@ Palermo</span>
 </div>
 <button type="button" class="js-biz-search" style="min-height: 46px; border: 0; border-radius: 12px; background: #111111; color: #FFFFFF; padding: 0 22px; font: inherit; font-weight: 600">Search</button>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px">
-
-<div class="js-biz" data-cat="Travel and tourism" data-city="Turin" style="border: 1px solid #E6E3DC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-
-<div style="height: 150px; background: #FFF9F6; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img src="images/partner-nextstop.png" alt="NextStop Africa Tours Agency logo" style="display: block; max-height: 130px; max-width: 100%; object-fit: contain"></div>
-
-<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 600; background: #FCDC04; border-radius: 999px; padding: 3px 10px">Travel and tourism</span>
-<div style="font-weight: 600; font-size: 18px">NextStop Africa Tours Agency</div>
-
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
-
-<div class="js-more" hidden style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #4A463F"><span>Family-owned tour company run by one of our members in Turin, with Uganda as its primary destination.</span><span>The company organises tours and travel experiences across Africa, including Uganda, Rwanda, Tanzania, Kenya, Algeria and Tunisia. It also provides travel consultancy for anyone interested in overland journeys from Europe to Africa, whether by car, bicycle or other means of transport.</span></div>
-
-<div class="js-more" hidden style="border-top: 1px solid #E6E3DC; padding-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
-<span style="font-size: 14px; font-weight: 500">Turin</span>
-
-<a href="https://nextstopafricatours.com/" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #1D4ED8">Visit website ↗</a>
-
-</div>
-
-</div>
-</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; align-items: start">
 
 <div class="js-biz" data-cat="African groceries" data-city="Parma" style="border: 1px solid #E6E3DC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 
@@ -559,6 +554,50 @@ Palermo</span>
 <span style="font-size: 14px; font-weight: 500">Milan</span>
 
 <a href="https://wa.me/393401541074" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #1D4ED8">WhatsApp ↗</a>
+
+</div>
+
+</div>
+</div>
+
+<div class="js-biz" data-cat="Education and study" data-city="Italy & Europe" style="border: 1px solid #E6E3DC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+
+<div style="height: 150px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img src="images/business-studyinitaly.jpg" alt="Study in Italy logo" style="display: block; max-height: 130px; max-width: 100%; object-fit: contain"></div>
+
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; background: #FCDC04; border-radius: 999px; padding: 3px 10px">Education and study</span>
+<div style="font-weight: 600; font-size: 18px">Study in Italy</div>
+
+<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+
+<div class="js-more" hidden style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #4A463F"><span>Educational consultancy helping students secure admission to reputable public and private universities in Italy and other European countries.</span><span>Guidance throughout the academic journey: university selection, application support, scholarship advisory, assessment of institutional quality, study destination guidance and career prospects after graduation. Beyond university placements, they help students make informed decisions about their education, future careers and international opportunities.</span></div>
+
+<div class="js-more" hidden style="border-top: 1px solid #E6E3DC; padding-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 500">Italy & Europe</span>
+
+<a href="https://www.studyinitaly.org/contact" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #1D4ED8">Contact them ↗</a>
+
+</div>
+
+</div>
+</div>
+
+<div class="js-biz" data-cat="Travel and tourism" data-city="Turin" style="border: 1px solid #E6E3DC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+
+<div style="height: 150px; background: #FFF9F6; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img src="images/partner-nextstop.png" alt="NextStop Africa Tours Agency logo" style="display: block; max-height: 130px; max-width: 100%; object-fit: contain"></div>
+
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; background: #FCDC04; border-radius: 999px; padding: 3px 10px">Travel and tourism</span>
+<div style="font-weight: 600; font-size: 18px">NextStop Africa Tours Agency</div>
+
+<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+
+<div class="js-more" hidden style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #4A463F"><span>Family-owned tour company run by one of our members in Turin, with Uganda as its primary destination.</span><span>The company organises tours and travel experiences across Africa, including Uganda, Rwanda, Tanzania, Kenya, Algeria and Tunisia. It also provides travel consultancy for anyone interested in overland journeys from Europe to Africa, whether by car, bicycle or other means of transport.</span></div>
+
+<div class="js-more" hidden style="border-top: 1px solid #E6E3DC; padding-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 500">Turin</span>
+
+<a href="https://nextstopafricatours.com/" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #1D4ED8">Visit website ↗</a>
 
 </div>
 
@@ -635,7 +674,7 @@ Palermo</span>
 <div style="font-weight: 600">Linda Tinah</div>
 <div style="font-size: 14px; font-weight: 600; color: #B00D24">Vice President</div>
 
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lead-more" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="js-more" hidden style="font-size: 14px; line-height: 1.5; color: #4A463F">Senior executive assistant and professional event planner, specialising in luxury corporate experiences and amenities.</div>
 
@@ -648,7 +687,7 @@ Palermo</span>
 <div style="font-weight: 600">Maureen Wanyama</div>
 <div style="font-size: 14px; font-weight: 600; color: #B00D24">Secretary General</div>
 
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lead-more" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="js-more" hidden style="font-size: 14px; line-height: 1.5; color: #4A463F">Qualified IGPCE professional based in Milan and Co-Founder of the Yiya Foundation, where she focuses on community development.</div>
 
@@ -661,7 +700,7 @@ Palermo</span>
 <div style="font-weight: 600">Ismail Mukasa</div>
 <div style="font-size: 14px; font-weight: 600; color: #B00D24">Treasurer</div>
 
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lead-more" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="js-more" hidden style="font-size: 14px; line-height: 1.5; color: #4A463F">Entrepreneur in consumer products.</div>
 
@@ -674,7 +713,7 @@ Palermo</span>
 <div style="font-weight: 600">Brenda Kusiima</div>
 <div style="font-size: 14px; font-weight: 600; color: #B00D24">Welfare</div>
 
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lead-more" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="js-more" hidden style="font-size: 14px; line-height: 1.5; color: #4A463F">Brenda is a Merchandising Coordinator, bridging the gap between product planning, inventory management and operational execution. She also serves as President of Cuore e Mani, leading fundraising initiatives and community support programmes dedicated to empowering single mothers and supporting orphans.</div>
 
@@ -687,7 +726,7 @@ Palermo</span>
 <div style="font-weight: 600">Kamya Denis</div>
 <div style="font-size: 14px; font-weight: 600; color: #B00D24">Youth Coordinator</div>
 
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lead-more" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="js-more" hidden style="font-size: 14px; line-height: 1.5; color: #4A463F">Medical biotechnologist and postgraduate research fellow, working as a laboratory and teaching assistant at the University of Eastern Piedmont. Background in molecular oncology, laboratory management, teaching and scientific communication.</div>
 
@@ -700,7 +739,7 @@ Palermo</span>
 <div style="font-weight: 600">Bugingo Gilbert</div>
 <div style="font-size: 14px; font-weight: 600; color: #B00D24">Communications Lead</div>
 
-<button type="button" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="lead-more" data-toggle aria-expanded="false" style="align-self: flex-start; border: 0; background: transparent; color: #1D4ED8; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">See more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: none"><path d="M6 9l6 6 6-6"></path></svg></button>
 
 <div class="js-more" hidden style="font-size: 14px; line-height: 1.5; color: #4A463F"><span>Financial Controller and EU Intra-Community VAT Specialist in the international development cooperation sector. Founder and active contributor to an </span><a href="https://nextstopafricatours.com/" target="_blank" rel="noopener noreferrer" style="color: #1D4ED8; font-weight: 600; text-decoration: underline">eco-tourism venture</a><span> and a </span><a href="https://futuretechnologiesafrica.com/" target="_blank" rel="noopener noreferrer" style="color: #1D4ED8; font-weight: 600; text-decoration: underline">big data and technology start-up</a><span>.</span></div>
 
@@ -786,6 +825,6 @@ Palermo</span>
 </footer>
 
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=mx53o41c"></script>
 </body>
 </html>
