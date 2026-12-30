@@ -40,9 +40,11 @@
       it: { title: 'Incontro per la Giornata dei Martiri', place: 'Città e luogo da definire', placeShort: 'Luogo da definire', desc: 'In onore della Giornata dei Martiri (3 giugno).' }
     },
     {
-      date: '2027-06-19', offset: '+02:00',
-      en: { title: 'Saturday Beach Day', place: 'Genoa (Genova)', placeShort: 'Genoa', tag: 'Genoa', desc: 'A relaxed beach gathering for the community.' },
-      it: { title: 'Giornata al mare', place: 'Genova', placeShort: 'Genova', tag: 'Genova', desc: 'Una giornata rilassante al mare per la comunità.' }
+      // Date not fixed yet: listed until the end of summer, never shown as "Next event".
+      sortDate: '2027-07-15', until: '2027-09-21',
+      badge: { en: ['SUMMER', '☀'], it: ['ESTATE', '☀'] },
+      en: { title: 'Saturday Beach Day', when: 'A Saturday in summer 2027 · Genoa (Genova)', desc: 'A relaxed beach gathering for the community.' },
+      it: { title: 'Giornata al mare', when: 'Un sabato d’estate 2027 · Genova', desc: 'Una giornata rilassante al mare per la comunità.' }
     },
     {
       date: '2027-10-02', offset: '+02:00',
